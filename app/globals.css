@@ -1,0 +1,185 @@
+/* CatchFair — plain CSS, mobile-first. No CSS framework, no external fonts. */
+
+:root {
+  --sea: #0b6e6e;
+  --sea-dark: #084f4f;
+  --sand: #fdf8ef;
+  --ink: #14201f;
+  --muted: #5b6b69;
+  --line: #dce6e3;
+  --card: #ffffff;
+  --accent: #f2a541;
+  --good: #1d7a3d;
+  --bad: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a { color: var(--sea); }
+
+header.site {
+  background: var(--sea-dark);
+  color: #fff;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header.site .wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header.site .brand {
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+header.site nav { display: flex; gap: 14px; margin-left: auto; }
+
+header.site nav a {
+  color: #d7ecec;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+header.site nav a:hover { color: #fff; text-decoration: underline; }
+
+main { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+
+h1 { font-size: 30px; line-height: 1.2; margin: 8px 0 8px; }
+h2 { font-size: 22px; margin: 28px 0 10px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+
+.lede { color: var(--muted); font-size: 17px; max-width: 640px; }
+
+.hero {
+  background: var(--sea);
+  color: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 12px 0 20px;
+}
+
+.hero h1 { color: #fff; margin-top: 0; }
+.hero p { color: #d7ecec; max-width: 620px; }
+
+.hero .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #231a05;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--sea-dark);
+  border: 2px solid var(--sea);
+}
+
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card .species { font-size: 20px; }
+.card .price { font-size: 22px; font-weight: 800; color: var(--sea-dark); }
+.card .meta { color: var(--muted); font-size: 14px; margin: 4px 0; }
+.card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.badge.available { background: #e2f3e8; color: var(--good); }
+.badge.reserved { background: #fdf0d5; color: #8a5a00; }
+.badge.sold { background: #eee; color: var(--muted); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.up { color: var(--good); font-weight: 700; }
+.down { color: var(--bad); font-weight: 700; }
+
+form .field { margin: 12px 0; }
+form label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+form input, form select, form textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+form .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+.notice {
+  background: #eef6f6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 20px 16px 32px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
