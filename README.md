@@ -28,19 +28,37 @@ Seed community: KUB Nelayan "Bintang Sejahtera", a small-scale fishing group
 in Lekok, Pasuruan. If the board works there, the same board works for any
 landing site.
 
-## Tech — AWS Amplify Gen 3 (Basic free tier, $0)
+Species on the board (10): Tongkol, Cakalang, Layang, Kembung, Selar, Teri,
+Cumi, Udang, Bandeng, Kakap.
+
+## Tech
+
+**Round 1 (this repo, demo):** Next.js 15.5.29 (App Router, React 19,
+TypeScript). Listings live in the browser (localStorage), so the app runs
+and builds with no AWS account. The board, the median math, the post form
+and the reservation flow all work end to end. Times are shown in WIB
+(Asia/Jakarta).
+
+**Round 2 (target, after the AWS account exists):** AWS Amplify Gen 3.
 
 - **Hosting:** Next.js 15 (App Router, SSR) on Amplify Hosting, global CDN.
 - **Database:** managed PostgreSQL 17 — tables defined as SQL migrations in
-  `amplify/migrations/` (see `001_create_tables.sql`).
-- **Auth:** sign-up / sign-in via Amplify managed auth (Better Auth).
+  `amplify/migrations/` (see `20261207180500_create_catchfair_tables.sql`).
+- **Auth:** sign-in via Amplify managed auth (Better Auth, per the skill's
+  backend-auth template) on `/post` — browsing stays public.
 - **Data API:** auto-generated PostgREST-compatible HTTPS endpoints over the
   same Postgres tables.
 - **Skill:** the Amplify skill from the AWS Agent Toolkit for AWS
-  (`aws agent-toolkit add-skill --skill-name aws-amplify`) — see
-  `docs/DEPLOY-RUNBOOK.md` for the install proof and the deploy steps.
+  (`aws agent-toolkit add-skill --skill-name aws-amplify`). Status: the
+  canonical install is **not yet done** — it failed from this VM in Round 1
+  (proxy + SSL errors); a reference copy of the skill lives in the goal's
+  `hidden_files/amplify-skill/`. The install must be retried from a network
+  where the Agent Toolkit API is reachable, and its terminal output kept as
+  the submission proof. See `docs/DEPLOY-RUNBOOK.md` §1.
 
-No S3, no Bedrock, no paid AWS service is used.
+Round 2 swaps `lib/store.ts` for the Amplify Data API behind the same
+function names — pages do not change. No S3, no Bedrock, no paid AWS
+service is used.
 
 ## Rubric mapping (25% each)
 
@@ -49,36 +67,36 @@ No S3, no Bedrock, no paid AWS service is used.
 - **Technical execution:** a real full-stack app on Amplify — hosting +
   Postgres + auth + Data API — with a working reservation flow.
 - **Communication quality:** this README, a 500+ word article, and a
-  sub-3-minute demo video showing the app in action.
-- **Originality:** the first daily-catch board with a public median price
-  reference for Indonesian artisanal fishers, built on the brand-new
-  Amplify Gen 3 stack.
+  sub-3-minute demo video showing the app in action (all part of the
+  submission package).
+- **Originality:** a daily-catch board with a public median price reference
+  for Indonesian artisanal fishers, built on the Amplify Gen 3 stack.
 
 ## Run locally (Round 1 demo)
 
 ```bash
 bun install   # or: npm install
 bun run dev   # or: npm run dev
+bun run build # production build — 7/7 pages generated (Next.js 15.5.29)
 ```
-
-Round 1 stores listings in the browser (localStorage) so the app runs and
-builds with no AWS account. Round 2 swaps `lib/store.ts` for the Amplify
-Data API behind the same function names — pages do not change.
 
 ## Cost to run
 
-Amplify Gen 3 is free on the Basic plan (per the Amplify skill). This app
-uses no S3, Bedrock or other paid AWS service. Do not take a cost promise
-from this README: confirm the current plan and pricing on the Amplify
-pricing page (https://aws.amazon.com/amplify/pricing/) before stating a
-cost, and do not promise the backend will not pause — keep a weekly
-uptime check during judging (Jan–Feb 2027) and wake the app if it paused.
+The app is designed to stay within the Amplify Basic plan and uses no S3,
+Bedrock or other paid AWS service. Do not take a cost promise from this
+README: confirm the current plan and pricing on the Amplify pricing page
+(https://aws.amazon.com/amplify/pricing/) before stating a cost, and do not
+promise the backend will not pause — keep a weekly uptime check during
+judging (Jan–Feb 2027) and wake the app if it paused.
 
 ## Honesty notes
 
-- **Seed data is fictional demo data.** Fisher names and catches in
-  `lib/data.ts` are examples; no real person's data is used. Real fishers
-  replace them at launch.
+- **Seed data is fictional demo data.** The 10 species are real; the 10
+  listings (fishers Slamet, Sugeng, Mulyadi, Sari, Budi) are fictional
+  examples — no real person's data is used. Real fishers replace them at
+  launch. The "vs yesterday" column compares today's median with
+  yesterday's median; in the demo, yesterday's medians are seed values so
+  the column has a baseline, and in production they come from the database.
 - **Similar apps exist elsewhere** (Local Catch in the US, Fair Fish in
   Australia, FISH MARKET in Japan). CatchFair is original code for a
   different market — Indonesian artisanal fishers — with a public median
